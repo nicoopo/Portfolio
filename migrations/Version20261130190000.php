@@ -97,6 +97,8 @@ final class Version20261130190000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // La liste et les liens projet précédent / suivant ne trient que sur la position : elle doit être libre
+        $this->addSql('UPDATE projet SET position = position + 1 WHERE position >= 9');
         $this->addSql(
             'INSERT INTO projet (slug, titre, description, tech, image, categorie, position, details, demo, traductions)
              VALUES (:slug, :titre, :description, :tech, :image, :categorie, :position, :details, :demo, :traductions)',
@@ -107,7 +109,7 @@ final class Version20261130190000 extends AbstractMigration
                 'tech' => 'Symfony, PostGIS, Mercure, MapLibre, Three.js',
                 'image' => 'symfony/metro3d.webp',
                 'categorie' => 'PHP / Symfony',
-                'position' => 8,
+                'position' => 9, // juste après SecureScan (8) : les projets suivants sont décalés d'un rang
                 'details' => self::DETAILS,
                 'demo' => 'https://metro3d.nicolascataluna.fr',
                 'traductions' => json_encode(self::TRADUCTIONS, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_UNICODE),
@@ -126,6 +128,7 @@ final class Version20261130190000 extends AbstractMigration
     {
         $this->addSql("DELETE FROM projet_competence WHERE projet_id = (SELECT id FROM projet WHERE slug = 'metro3d')");
         $this->addSql("DELETE FROM projet WHERE slug = 'metro3d'");
+        $this->addSql('UPDATE projet SET position = position - 1 WHERE position >= 10');
         $this->addSql("UPDATE projet SET demo = NULL WHERE slug = 'securescan' AND demo = 'https://securescan.nicolascataluna.fr'");
     }
 }
