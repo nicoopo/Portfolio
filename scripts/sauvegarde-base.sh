@@ -50,10 +50,13 @@ if mountpoint -q "$DISQUE"; then
 fi
 
 if command -v rclone > /dev/null && rclone listremotes 2> /dev/null | grep -qx 'proton:'; then
-    rclone copy "$fichier" "$DISTANT"
-    rclone copy "$images" "$DISTANT"
-    rclone delete --min-age "${GARDER_JOURS}d" "$DISTANT"
-    copies="${copies:+$copies + }Proton Drive"
+    # Non bloquant : une session Proton expirée (2FA) ne doit faire échouer ni la sauvegarde locale ni le déploiement
+    if rclone copy "$fichier" "$DISTANT" && rclone copy "$images" "$DISTANT" \
+        && rclone delete --min-age "${GARDER_JOURS}d" "$DISTANT"; then
+        copies="${copies:+$copies + }Proton Drive"
+    else
+        echo "ATTENTION : copie Proton Drive échouée (voir le message rclone ci-dessus), sauvegarde gardée en local" >&2
+    fi
 fi
 
 echo "==> $(date '+%F %T') sauvegarde OK : $fichier ($(du -h "$fichier" | cut -f1)), $images ($(du -h "$images" | cut -f1)) — copies : ${copies:-aucune}"
