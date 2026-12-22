@@ -14,11 +14,11 @@
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.7.4",
         "dompdf/dompdf": "^3.1.4",
-        "easycorp/easyadmin-bundle": "^5.10.4",
-        "league/commonmark": "^2.10",
+        "easycorp/easyadmin-bundle": "^5.12.0",
+        "league/commonmark": "^2.11.1",
         "maxmind-db/reader": "^1.14",
         "phpdocumentor/reflection-docblock": "^6.0.3",
-        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpdoc-parser": "^2.6.1",
         "sentry/sentry-symfony": "^5.14",
         "symfony/apache-pack": "^1.0.1",
         "symfony/asset": "8.1.*",
@@ -42,19 +42,19 @@
         "symfony/runtime": "8.1.*",
         "symfony/security-bundle": "8.1.*",
         "symfony/serializer": "8.1.*",
-        "symfony/stimulus-bundle": "^3.5",
+        "symfony/stimulus-bundle": "^3.9",
         "symfony/string": "8.1.*",
         "symfony/translation": "8.1.*",
         "symfony/twig-bundle": "8.1.*",
-        "symfony/ux-calendar-link": "^3.7",
-        "symfony/ux-icons": "^3.8.1",
-        "symfony/ux-live-component": "^3.8.1",
+        "symfony/ux-calendar-link": "^3.9.1",
+        "symfony/ux-icons": "^3.9.1",
+        "symfony/ux-live-component": "^3.9.1",
         "symfony/validator": "8.1.*",
         "symfony/web-link": "8.1.*",
         "symfony/yaml": "8.1.*",
-        "twig/extra-bundle": "^2.12|^3.22.2",
-        "twig/intl-extra": "^3.30",
-        "twig/twig": "^2.12|^3.31.1"
+        "twig/extra-bundle": "^2.12|^3.32.0",
+        "twig/intl-extra": "^3.32",
+        "twig/twig": "^2.12|^3.32.1"
     },
     "config": {
         "allow-plugins": {
@@ -114,7 +114,7 @@
         "symfony/debug-bundle": "8.1.*",
         "symfony/maker-bundle": "^1.65.1",
         "symfony/stopwatch": "8.1.*",
-        "symfony/ux-inspector": "^3.7",
+        "symfony/ux-inspector": "^3.9",
         "symfony/web-profiler-bundle": "8.1.*"
     }
 }
